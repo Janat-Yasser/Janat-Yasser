@@ -27,5 +27,5 @@
 <!-- LOG:END -->
 
 <sub>The log above is written by a GitHub Action from my latest public commits. Every number on these cards comes from the linked repository, and each card is a hand-drawn SVG that respects “reduce motion”.<br>
-Also here: <a href="https://github.com/Janat-Yasser/debatebot">DebateBot</a> (an LLM argues the other side, a judge model scores it) · <a href="https://github.com/Janat-Yasser/hirepath">HirePath</a> (job matching that shows the skills behind each score).<br>
+Also here: <a href="https://github.com/Janat-Yasser/ham10000">ham10000</a> (how much a leaky train/validation split inflates reported accuracy) · <a href="https://github.com/Janat-Yasser/rag-faithfulness-detector">RAG Faithfulness Detector</a> (whether an answer that claims to be grounded actually is).<br>
 Code in these repositories is public to read, not licensed for reuse. © 2026 Janat Yasser.</sub>
