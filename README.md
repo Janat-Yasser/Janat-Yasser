@@ -18,10 +18,10 @@
 ### Lab log
 
 <!-- LOG:START -->
+`Dec 23` &nbsp;**[ham10000](https://github.com/Janat-Yasser/ham10000)** &nbsp;Five independent draws of each split: splits, step 6, Colab notebook, tests<br>
 `Nov 09` &nbsp;**[heart_simulator](https://github.com/Janat-Yasser/heart_simulator)** &nbsp;Paper v2 results: detector, rhythm and selection summaries<br>
 `Nov 09` &nbsp;**[heart_simulator](https://github.com/Janat-Yasser/heart_simulator)** &nbsp;Paper v2 results: per-seed final runs<br>
 `Nov 09` &nbsp;**[ham10000](https://github.com/Janat-Yasser/ham10000)** &nbsp;Where the leak sits: leaked validation images by class, and their recall<br>
-`Nov 09` &nbsp;**[ham10000](https://github.com/Janat-Yasser/ham10000)** &nbsp;Leak-by-class results<br>
 `Nov 07` &nbsp;**[debatebot](https://github.com/Janat-Yasser/debatebot)** &nbsp;Switch to openai/gpt-oss-120b: Groq retired Llama 3.3 70B<br>
 `Nov 07` &nbsp;**[hirepath](https://github.com/Janat-Yasser/hirepath)** &nbsp;README: plain rewrite with a worked scoring example and its limits<br>
 <!-- LOG:END -->
