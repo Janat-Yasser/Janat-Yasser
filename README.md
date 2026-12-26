@@ -18,12 +18,12 @@
 ### Lab log
 
 <!-- LOG:START -->
-`Dec 23` &nbsp;**[ham10000](https://github.com/Janat-Yasser/ham10000)** &nbsp;Five independent draws of each split: splits, step 6, Colab notebook, tests<br>
 `Nov 09` &nbsp;**[heart_simulator](https://github.com/Janat-Yasser/heart_simulator)** &nbsp;Paper v2 results: detector, rhythm and selection summaries<br>
 `Nov 09` &nbsp;**[heart_simulator](https://github.com/Janat-Yasser/heart_simulator)** &nbsp;Paper v2 results: per-seed final runs<br>
-`Nov 09` &nbsp;**[ham10000](https://github.com/Janat-Yasser/ham10000)** &nbsp;Where the leak sits: leaked validation images by class, and their recall<br>
-`Nov 08` &nbsp;**[lesion-classifier-service](https://github.com/Janat-Yasser/lesion-classifier-service)** &nbsp;README: animated banner, plain-language background, distinct layout<br>
-`Nov 08` &nbsp;**[lesion-classifier-service](https://github.com/Janat-Yasser/lesion-classifier-service)** &nbsp;Ship the trained model: ONNX export, model card, measured latency<br>
+`Nov 07` &nbsp;**[Roboforge](https://github.com/Janat-Yasser/Roboforge)** &nbsp;Publish a live demo on GitHub Pages<br>
+`Nov 07` &nbsp;**[debatebot](https://github.com/Janat-Yasser/debatebot)** &nbsp;Switch to openai/gpt-oss-120b: Groq retired Llama 3.3 70B<br>
+`Nov 05` &nbsp;**[attendly](https://github.com/Janat-Yasser/attendly)** &nbsp;Rename to Attendly and merge the front-ends into one app<br>
+`Nov 05` &nbsp;**[attendly](https://github.com/Janat-Yasser/attendly)** &nbsp;Fix the PHP backend's permissions and absence rules; add the schema<br>
 <!-- LOG:END -->
 
 <sub>The log above is written by a GitHub Action from my latest public commits. Every number on these cards comes from the linked repository, and each card is a hand-drawn SVG that respects “reduce motion”.<br>
