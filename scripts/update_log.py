@@ -7,9 +7,9 @@ Rewrites the "Lab log" in README.md from my latest public commits.
 
 Takes my most recently pushed public repositories (not this one, not forks),
 reads their latest commits, skips merges and housekeeping (licence and
-copyright lines, dependency bumps, CI, badges, language stats), and lists the
-newest commit messages (first line only) across all of them, at most two per
-repo. The README changes only between
+copyright lines, dependency bumps, CI, badges, language stats, READMEs), and
+lists the newest commit messages (first line only) across all of them, at most
+two per repo. The README changes only between
 <!-- LOG:START --> and <!-- LOG:END -->.
 
 It uses the repository and commit endpoints rather than the Events API,
@@ -31,7 +31,8 @@ MAX_PER_REPO = 2  # keep the log varied
 # Commits that keep a repo tidy rather than move the work forward.
 HOUSEKEEPING = re.compile(
     r"copyright|licen[cs]e|all rights reserved|dependenc|vulnerab|\bbump|"
-    r"language stats|gitattributes|\bci\b|badge|typo|formatting|\blint",
+    r"language stats|gitattributes|\bci\b|badge|typo|formatting|\blint|"
+    r"readme|front page|drawing script",
     re.I,
 )
 
