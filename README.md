@@ -22,8 +22,8 @@
 `Nov 09` &nbsp;**[heart_simulator](https://github.com/Janat-Yasser/heart_simulator)** &nbsp;Paper v2 results: detector, rhythm and selection summaries<br>
 `Nov 09` &nbsp;**[heart_simulator](https://github.com/Janat-Yasser/heart_simulator)** &nbsp;Paper v2 results: per-seed final runs<br>
 `Nov 09` &nbsp;**[ham10000](https://github.com/Janat-Yasser/ham10000)** &nbsp;Where the leak sits: leaked validation images by class, and their recall<br>
-`Nov 07` &nbsp;**[debatebot](https://github.com/Janat-Yasser/debatebot)** &nbsp;Switch to openai/gpt-oss-120b: Groq retired Llama 3.3 70B<br>
-`Nov 07` &nbsp;**[hirepath](https://github.com/Janat-Yasser/hirepath)** &nbsp;README: plain rewrite with a worked scoring example and its limits<br>
+`Nov 08` &nbsp;**[lesion-classifier-service](https://github.com/Janat-Yasser/lesion-classifier-service)** &nbsp;README: animated banner, plain-language background, distinct layout<br>
+`Nov 08` &nbsp;**[lesion-classifier-service](https://github.com/Janat-Yasser/lesion-classifier-service)** &nbsp;Ship the trained model: ONNX export, model card, measured latency<br>
 <!-- LOG:END -->
 
 <sub>The log above is written by a GitHub Action from my latest public commits. Every number on these cards comes from the linked repository, and each card is a hand-drawn SVG that respects “reduce motion”.<br>
