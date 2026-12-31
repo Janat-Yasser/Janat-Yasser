@@ -20,10 +20,10 @@
 <!-- LOG:START -->
 `Dec 27` &nbsp;**[Roboforge](https://github.com/Janat-Yasser/Roboforge)** &nbsp;Compile firmware for every board inside the locked-down sandbox<br>
 `Dec 27` &nbsp;**[Roboforge](https://github.com/Janat-Yasser/Roboforge)** &nbsp;Redesign the new pages around drawings and unstick Trident<br>
+`Dec 23` &nbsp;**[ham10000](https://github.com/Janat-Yasser/ham10000)** &nbsp;Five independent draws of each split: splits, step 6, Colab notebook, tests<br>
 `Nov 09` &nbsp;**[heart_simulator](https://github.com/Janat-Yasser/heart_simulator)** &nbsp;Paper v2 results: detector, rhythm and selection summaries<br>
 `Nov 09` &nbsp;**[heart_simulator](https://github.com/Janat-Yasser/heart_simulator)** &nbsp;Paper v2 results: per-seed final runs<br>
-`Nov 08` &nbsp;**[lesion-classifier-service](https://github.com/Janat-Yasser/lesion-classifier-service)** &nbsp;Ship the trained model: ONNX export, model card, measured latency<br>
-`Nov 08` &nbsp;**[lesion-classifier-service](https://github.com/Janat-Yasser/lesion-classifier-service)** &nbsp;Serve the HAM10000 model: FastAPI, ONNX Runtime, Docker, metrics and drift monitoring<br>
+`Nov 09` &nbsp;**[ham10000](https://github.com/Janat-Yasser/ham10000)** &nbsp;Where the leak sits: leaked validation images by class, and their recall<br>
 <!-- LOG:END -->
 
 <sub>The log above is written by a GitHub Action from my latest public commits. Every number on these cards comes from the linked repository, and each card is a hand-drawn SVG that respects “reduce motion”.<br>
