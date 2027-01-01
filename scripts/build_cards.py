@@ -332,8 +332,8 @@ def algoviz():
 
 def sysplay():
     c, g = small("Systems Playground", "Huffman, a key-value store, packets.",
-                 "Systems Playground: a block of text, in cells, shrinking by 55.8% under Huffman coding.")
-    keep = round(18 * 6 * (1 - .558))
+                 "Systems Playground: a block of text, in cells, shrinking by 44% (344 bits to 192) under Huffman coding.")
+    keep = round(18 * 6 * 192 / 344)
     c.css.append(".sq{opacity:0;animation:sq 6s ease-in-out infinite}"
                  "@keyframes sq{0%,20%{opacity:1}35%,85%{opacity:0}100%{opacity:1}}")
     c.add(g.empty(18, 6))
@@ -343,7 +343,7 @@ def sysplay():
             c.add(g.cell(col, r, 3 + (i * 7 % 3 == 0)))
         else:
             c.add(g.cell(col, r, 2, delay((17 - col) * .07)).replace('class="', 'class="sq '))
-    c.text(g.x + 18 * g.p - 8, g.y + 3 * g.p + 7, "−55.8%", "In6", 22, INK, "end",
+    c.text(g.x + 18 * g.p - 8, g.y + 3 * g.p + 7, "−44%", "In6", 22, INK, "end",
            ' class="pc"')
     c.css.append(".pc{animation:pc 6s ease-in-out infinite}@keyframes pc{0%,38%{opacity:0}50%,84%{opacity:1}90%,100%{opacity:0}}")
     return c
