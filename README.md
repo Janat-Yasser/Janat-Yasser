@@ -1,14 +1,14 @@
 <!-- Copyright (c) 2026 Janat Yasser. All rights reserved. -->
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/hero-dark.svg"><img src="assets/cards/hero-light.svg" alt="Janat Yasser. i code occasionally. A winter evening with snow falling on mountains, pines and a cabin with its lights on." width="820"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/hero-dark.svg"><img src="assets/cards/hero-light.svg" alt="Janat Yasser. i code occasionally. Snow falling on a frozen lake at dusk, with pines and three cottages with their lights on." width="820"></picture>
 </p>
 <p align="center">
-<a href="https://github.com/Janat-Yasser/heart_simulator"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/cardiosim-dark.svg"><img src="assets/cards/cardiosim-light.svg" alt="CardioSim: a bedside ECG monitor whose CNN catches 91% of ventricular beats, 90% precise, on unseen patients" width="408"></picture></a>
-<a href="https://github.com/Janat-Yasser/rag-faithfulness-detector"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/rag-dark.svg"><img src="assets/cards/rag-light.svg" alt="RAG Faithfulness Detector: 46% to 86% on a held-out set" width="408"></picture></a>
+<a href="https://github.com/Janat-Yasser/heart_simulator"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/cardiosim-dark.svg"><img src="assets/cards/cardiosim-light.svg" alt="CardioSim: a bedside ECG monitor whose CNN catches 91% of ventricular beats, 90% precise, on unseen patients" width="546"></picture></a>
+<a href="https://github.com/Janat-Yasser/rag-faithfulness-detector"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/rag-dark.svg"><img src="assets/cards/rag-light.svg" alt="RAG Faithfulness Detector: 46% to 86% on a held-out set" width="270"></picture></a>
 </p>
 <p align="center">
-<a href="https://janat-yasser.github.io/Roboforge/demo/simulate/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/roboforge-dark.svg"><img src="assets/cards/roboforge-light.svg" alt="RoboForge: describe a robot, get firmware and ROS 2 code, watch it drive in a simulator" width="408"></picture></a>
-<a href="https://github.com/Janat-Yasser/ham10000"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/ham10000-dark.svg"><img src="assets/cards/ham10000-light.svg" alt="How much does a leaky split lie? Validation overstates the real score by 11.7 points split by image, 4.8 split by lesion" width="408"></picture></a>
+<a href="https://github.com/Janat-Yasser/ham10000"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/ham10000-dark.svg"><img src="assets/cards/ham10000-light.svg" alt="How much does a leaky split lie? Validation overstates the real score by 11.7 points split by image, 4.8 split by lesion" width="270"></picture></a>
+<a href="https://janat-yasser.github.io/Roboforge/demo/simulate/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/roboforge-dark.svg"><img src="assets/cards/roboforge-light.svg" alt="RoboForge: describe a robot, get firmware and ROS 2 code, watch it drive in a simulator" width="546"></picture></a>
 </p>
 <p align="center">
 <a href="https://janat-yasser.github.io/algoviz/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/algoviz-dark.svg"><img src="assets/cards/algoviz-light.svg" alt="AlgoViz, live" width="270"></picture></a>
