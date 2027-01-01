@@ -3,25 +3,23 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/hero-dark.svg"><img src="assets/cards/hero-light.svg" alt="Janat Yasser. i code occasionally. Snow falling on a frozen lake at dusk, with pines and three cottages with their lights on." width="820"></picture>
 </p>
 <p align="center">
-<a href="https://github.com/Janat-Yasser/heart_simulator"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/cardiosim-dark.svg"><img src="assets/cards/cardiosim-light.svg" alt="CardioSim: a bedside ECG monitor whose CNN catches 91% of ventricular beats, 90% precise, on unseen patients" width="546"></picture></a>
-<a href="https://github.com/Janat-Yasser/rag-faithfulness-detector"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/rag-dark.svg"><img src="assets/cards/rag-light.svg" alt="RAG Faithfulness Detector: 46% to 86% on a held-out set" width="270"></picture></a>
+<a href="https://github.com/Janat-Yasser?tab=repositories"><picture><source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="assets/cards/projects-still-dark.svg"><source media="(prefers-reduced-motion: reduce)" srcset="assets/cards/projects-still-light.svg"><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/cards/projects-phone-dark.svg"><source media="(max-width: 640px)" srcset="assets/cards/projects-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/cards/projects-dark.svg"><img src="assets/cards/projects-light.svg" alt="A slideshow of my projects. Each one is linked below." width="820"></picture></a>
 </p>
 <p align="center">
-<a href="https://github.com/Janat-Yasser/ham10000"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/ham10000-dark.svg"><img src="assets/cards/ham10000-light.svg" alt="How much does a leaky split lie? Validation overstates the real score by 11.7 points split by image, 4.8 split by lesion" width="270"></picture></a>
-<a href="https://github.com/Janat-Yasser/lesion-classifier-service"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/lesion-dark.svg"><img src="assets/cards/lesion-light.svg" alt="Lesion Service: send a photo of a mole, get seven calibrated probabilities in 17 ms. A research demo, not a medical device" width="546"></picture></a>
+<a href="https://github.com/Janat-Yasser/heart_simulator">CardioSim</a> ·
+<a href="https://github.com/Janat-Yasser/rag-faithfulness-detector">RAG Faithfulness</a> ·
+<a href="https://github.com/Janat-Yasser/ham10000">The Leaky Split</a> ·
+<a href="https://github.com/Janat-Yasser/lesion-classifier-service">Lesion Service</a> ·
+<a href="https://github.com/Janat-Yasser/cold-start">Cold Starts</a> ·
+<a href="https://github.com/Janat-Yasser/tweet-sentiment">Tweet Moods</a> ·
+<a href="https://github.com/Janat-Yasser/debatebot">DebateBot</a> ·
+<a href="https://janat-yasser.github.io/Roboforge/demo/simulate/">RoboForge</a> ·
+<a href="https://janat-yasser.github.io/algoviz/">AlgoViz</a> ·
+<a href="https://janat-yasser.github.io/sysplay/">Systems Playground</a> ·
+<a href="https://janat-yasser.github.io/attendly/">Attendly</a>
 </p>
 <p align="center">
-<a href="https://github.com/Janat-Yasser/cold-start"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/coldstart-dark.svg"><img src="assets/cards/coldstart-light.svg" alt="Cold Starts: when a rush starts, 15.5% of requests wait; with 45 containers kept warm, 1.2% do, for 3.6 times the container-hours" width="546"></picture></a>
-<a href="https://github.com/Janat-Yasser/tweet-sentiment"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/tweets-dark.svg"><img src="assets/cards/tweets-light.svg" alt="Tweet Moods: transformers beat counting words by 11 points in English and 14 in Egyptian Arabic" width="270"></picture></a>
-</p>
-<p align="center">
-<a href="https://github.com/Janat-Yasser/debatebot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/debatebot-dark.svg"><img src="assets/cards/debatebot-light.svg" alt="DebateBot: pick a side, an AI argues the other, and a judge scores you both" width="270"></picture></a>
-<a href="https://janat-yasser.github.io/Roboforge/demo/simulate/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/roboforge-dark.svg"><img src="assets/cards/roboforge-light.svg" alt="RoboForge: describe a robot, get firmware and ROS 2 code, watch it drive in a simulator" width="546"></picture></a>
-</p>
-<p align="center">
-<a href="https://janat-yasser.github.io/algoviz/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/algoviz-dark.svg"><img src="assets/cards/algoviz-light.svg" alt="AlgoViz, live" width="270"></picture></a>
-<a href="https://janat-yasser.github.io/sysplay/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/sysplay-dark.svg"><img src="assets/cards/sysplay-light.svg" alt="Systems Playground, live" width="270"></picture></a>
-<a href="https://janat-yasser.github.io/attendly/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/attendly-dark.svg"><img src="assets/cards/attendly-light.svg" alt="Attendly, live" width="270"></picture></a>
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/wrapped-dark.svg"><img src="assets/cards/wrapped-light.svg" alt="Still wrapped: five private projects and the dates of their last commits." width="820"></picture>
 </p>
 <p align="center">
 <picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/bench-dark.svg"><img src="assets/cards/bench-light.svg" alt="What I'm working on now" width="820"></picture>

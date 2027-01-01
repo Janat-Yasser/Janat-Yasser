@@ -8,8 +8,12 @@ Every pin is a plain SVG with its own CSS animations, so it plays inside a
 GitHub README (which allows no JavaScript). It snows in all of them. Fonts are
 subset to the characters each pin uses and embedded, so the pins look the same
 everywhere. Under "reduce motion" nothing moves and each pin shows a complete
-still frame. The sliding "On the bench" pin is drawn from now.json, so updating
-it means editing that file.
+still frame.
+
+The projects are a slideshow: one picture that slides through all the pins, with
+a narrower version for phones and a stacked, unmoving one for "reduce motion".
+"On the bench" is drawn from now.json and "Still wrapped" from private.json
+(names and dates only), so updating them means editing those files.
 
 Every number on a pin is a result from one of the linked repositories.
 """
@@ -17,6 +21,7 @@ import base64
 import io
 import json
 import random
+import re
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -119,20 +124,31 @@ class Pin:
             self.text(24, a + 60 + i * 19, l)
         self.text(24, self.h - 20, note, "Ca", 17, "goldtext")
 
+    def body(self):
+        return ("".join(self.parts) + f'</g><rect x="4.75" y="4.75" width="{self.w - 9.5}" height="{self.h - 9.5}" rx="23.5" fill="none" '
+                f'stroke="{self.t["line"]}" stroke-width="1.5"/>')
+
+    def style(self):
+        return BASE + "".join(dict.fromkeys(self.css))
+
     def render(self):
-        t = self.t
-        faces = "".join(f'@font-face{{font-family:{k};src:url({font_data_uri(f, self.chars[k])}) format("woff2");}}'
-                        for k, f in FACES.items() if self.chars[k])
-        base = (".sway{animation:sway 6s ease-in-out infinite alternate}"
-                "@keyframes sway{from{transform:translateX(-8px)}to{transform:translateX(8px)}}"
-                ".rise{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}"
-                "@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}"
-                ".tw{animation:tw 3.6s ease-in-out infinite}@keyframes tw{0%,100%{opacity:1}50%{opacity:.5}}")
-        css = "".join(dict.fromkeys(self.css))
-        return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" width="{self.w}" height="{self.h}" '
-                f'role="img" aria-label="{escape(self.label)}"><title>{escape(self.label)}</title>'
-                f'<style>{faces}{base}{css}{STILL}{{*{{animation:none!important}}}}</style>{"".join(self.parts)}</g>'
-                f'<rect x="4.75" y="4.75" width="{self.w - 9.5}" height="{self.h - 9.5}" rx="23.5" fill="none" stroke="{t["line"]}" stroke-width="1.5"/></svg>')
+        return svg(self.w, self.h, self.label, fonts(self.chars) + self.style(), self.body())
+
+
+BASE = (".sway{animation:sway 6s ease-in-out infinite alternate}"
+        "@keyframes sway{from{transform:translateX(-8px)}to{transform:translateX(8px)}}"
+        ".rise{animation:rise 1.1s cubic-bezier(.2,.7,.2,1) both}"
+        "@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}"
+        ".tw{animation:tw 3.6s ease-in-out infinite}@keyframes tw{0%,100%{opacity:1}50%{opacity:.5}}")
+
+
+def fonts(chars):
+    return "".join(f'@font-face{{font-family:{k};src:url({font_data_uri(f, chars[k])}) format("woff2");}}' for k, f in FACES.items() if chars[k])
+
+
+def svg(w, h, label, css, body):
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}" role="img" aria-label="{escape(label)}">'
+            f'<title>{escape(label)}</title><style>{css}{STILL}{{*{{animation:none!important}}}}</style>{body}</svg>')
 
 
 def pine(x, base, h, fill, snow=None, decor=""):
@@ -171,7 +187,7 @@ def cottage(x, y, s, t):
 
 # ---------------------------------------------------------------- header
 def hero(t):
-    w, h = 820, 400
+    w, h = 820, 330
     c = Pin(w, h, t, "Janat Yasser. i code occasionally. Snow falling on a frozen lake at dusk, with layered hills, pines, "
                      "three cottages with their lights on, and a big soft moon.")
     s = t["hero"]
@@ -180,21 +196,21 @@ def hero(t):
           f'<filter id="soft" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="15"/></filter>'
           f'<rect width="{w}" height="{h}" fill="url(#sky)"/>')
     c.css.append(SPIN + ".drift{animation:drift 14s ease-in-out infinite alternate}@keyframes drift{from{transform:translateX(-26px)}to{transform:translateX(26px)}}"
-                 ".flurry{animation:flurry 16s linear infinite}@keyframes flurry{from{transform:translate(0,-40px)}50%{transform:translate(26px,200px)}to{transform:translate(-6px,440px)}}"
+                 ".flurry{animation:flurry 16s linear infinite}@keyframes flurry{from{transform:translate(0,-40px)}50%{transform:translate(26px,165px)}to{transform:translate(-6px,370px)}}"
                  f"{STILL}{{.flurry{{transform:translateY(var(--y))}}}}")
     # northern lights
     for d, col, o, sec in [("M-40 90C120 20 240 120 420 62S700 30 880 84", "blue", .34, 15), ("M-40 150C160 96 300 160 470 112S740 90 880 138", "purple", .36, 19)]:
         c.add(f'<path d="{d}" stroke="{t[col]}" stroke-width="34" fill="none" opacity="{o}" filter="url(#soft)" class="drift" style="animation-duration:{sec}s"/>')
     rnd = random.Random(9)
     for _ in range(46):
-        x, y = rnd.uniform(20, 800), rnd.uniform(18, 200)
-        if not (190 < x < 630 and 90 < y < 200):  # keep the name clear
+        x, y = rnd.uniform(20, 800), rnd.uniform(16, 150)
+        if not (270 < x < 550 and 60 < y < 150):  # keep the name clear
             c.add(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{rnd.uniform(.6, 1.5):.1f}" fill="{t["orb"]}" class="tw" style="{delay(-rnd.uniform(0, 3.6))}"/>')
-    c.add(f'<circle cx="668" cy="92" r="92" fill="url(#glow)"/><circle cx="668" cy="92" r="34" fill="{t["orb"]}"/>')
+    c.add(f'<circle cx="668" cy="82" r="80" fill="url(#glow)"/><circle cx="668" cy="82" r="27" fill="{t["orb"]}"/>')
+    c.add('<g transform="translate(0 -70)">')  # the land, drawn for a 400px tall picture
     far, mid, near = t["hills"]
     c.add(f'<path d="M0 262C70 216 130 214 210 250C270 210 340 200 420 246C500 196 590 190 660 236C720 206 770 204 820 226V400H0Z" fill="{far}"/>'
           f'<path d="M0 282C110 240 190 254 290 280C390 250 480 250 570 276C660 244 750 246 820 264V400H0Z" fill="{mid}"/>')
-    c.snow(50, 1.4, 24, 1, h)
     p1, p2, p3 = t["pines"]
     for x, b, ht in [(44, 288, 44), (70, 284, 56), (98, 288, 40), (232, 292, 42), (256, 290, 54), (452, 290, 40), (474, 288, 52), (498, 290, 44),
                      (700, 282, 52), (726, 280, 64), (752, 284, 46), (778, 282, 56)]:
@@ -211,12 +227,14 @@ def hero(t):
     c.add(f'<path d="M0 352C120 326 240 346 380 364S660 372 820 340V400H0Z" fill="{t["bank"]}"/>')
     for x, b, ht in [(30, 366, 104), (78, 362, 70), (738, 372, 84), (786, 366, 122)]:
         c.add(pine(x, b, ht, p3, t["pale"]))
-    c.snow(34, 2.8, 13, 2, h)
+    c.add("</g>")
+    c.snow(44, 1.4, 24, 1, h)
+    c.snow(28, 2.8, 13, 2, h)
     for i, (x, r, col) in enumerate([(110, 8, "snow"), (262, 6, "snow"), (424, 7, "gold"), (590, 8, "snow"), (720, 6, "snow"), (352, 6, "blue"), (520, 6, "purple")]):
-        y = 40 + i * 97 % 330
+        y = 40 + i * 97 % 270
         c.add(f'<g class="flurry" style="--y:{y}px;{delay(-i * 2.3)}">{flake(x, 0, r, t[col], 1.2, 14)}</g>')
-    c.text(410, 152, "Janat Yasser", "Fr", 74, "ink", "middle", cls="rise", style=delay(.1))
-    c.text(410, 190, "i code occasionally", "Ca", 29, "ink", "middle", cls="rise", style=delay(.4))
+    c.text(410, 102, "Janat Yasser", "Fr", 46, "ink", "middle", cls="rise", style=delay(.1))
+    c.text(410, 133, "i code occasionally", "Ca", 23, "ink", "middle", cls="rise", style=delay(.4))
     return c
 
 
@@ -519,15 +537,93 @@ def bench(t, now):
     return c
 
 
+# ---------------------------------------------------------------- still wrapped: private projects, names and dates only
+def wrapped(t, private):
+    items = private["items"]
+    c = Pin(820, 136, t, "Still wrapped, private for now: " + ", ".join(f"{i['name']} (last commit {i['last']})" for i in items))
+    a, b = t["skies"]["lilac"]
+    c.add(f'<linearGradient id="sky" x2="1" y2=".4"><stop stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient><rect width="820" height="136" fill="url(#sky)"/>')
+    c.snow(64, 1.6, 14, 21, 136)
+    c.add(f'<path d="M0 118C120 106 260 124 420 114S700 106 820 118V136H0Z" fill="{t["bank"]}"/>')
+    c.text(34, 54, "Still wrapped", "Fr", 25, "ink")
+    c.text(35, 79, "private, with their last commits", "Ca", 17, "ink")
+    step = 530 / len(items)
+    for i, it in enumerate(items):
+        x, (box, bow) = 262 + step * (i + .5), (("blue", "gold"), ("purple", "pale"), ("gold", "purple"), ("lilac", "gold"), ("ice", "purple"))[i % 5]
+        w, h, y = 38, (30, 26, 32, 27, 30)[i % 5], 116
+        c.text(x, 38, it["name"], "Fr", 18, "ink", "middle")
+        c.text(x, 57, it["last"].lower(), "Ca", 16, "goldtext", "middle")
+        c.add(f'<g class="wig" style="{delay(-i * 1.7)}"><rect x="{x - w / 2:.1f}" y="{y - h}" width="{w}" height="{h}" rx="4" fill="{t[box]}"/>'
+              f'<rect x="{x - w / 2 - 2.5:.1f}" y="{y - h - 3}" width="{w + 5}" height="9" rx="3" fill="{t[box]}" stroke="{t["ink"]}" stroke-opacity=".14"/>'
+              f'<rect x="{x - 3:.1f}" y="{y - h - 3}" width="6" height="{h + 3}" fill="{t[bow]}"/>'
+              f'<path d="M{x:.1f} {y - h - 3}q-13 -1 -11 -8t11 8q9 -15 11 -8t-11 8Z" fill="{t[bow]}"/></g>')
+    c.css.append(".wig{transform-box:fill-box;transform-origin:center bottom;animation:wig 8.5s ease-in-out infinite}"
+                 "@keyframes wig{0%,88%,100%{transform:none}90%,94%{transform:rotate(-4deg)}92%,96%{transform:rotate(4deg)}}")
+    return c
+
+
+# ---------------------------------------------------------------- the slideshow
+SLIDES = [("cardiosim", "rag"), ("ham10000", "lesion"), ("coldstart", "tweets"), ("debatebot", "roboforge"), ("algoviz", "sysplay", "attendly")]
+PHONE_SLIDES = [("cardiosim",), ("rag", "ham10000"), ("lesion",), ("tweets", "debatebot"), ("roboforge",), ("algoviz", "sysplay"), ("coldstart",), ("attendly",)]
+SECONDS = 6  # per slide
+
+
+def scoped(pin, name):
+    """A pin's markup and CSS with every id, class and animation renamed, so many pins can share one file."""
+    body = re.sub(r'class="([^"]+)"', lambda m: 'class="' + " ".join(f"{name}-{k}" for k in m.group(1).split()) + '"', pin.body())
+    body = re.sub(r'\bid="', f'id="{name}-', body).replace("url(#", f"url(#{name}-")
+    css = re.sub(r"(@keyframes |animation:)(?!none)([a-zA-Z])", rf"\1{name}-\2", pin.style())
+    css = re.sub(r"\.([a-zA-Z][\w-]*)(?=\{)", rf".{name}-\1", css)
+    return body, css
+
+
+def deck(pins, slides, w, sliding=True):
+    """Rows of pins that slide past one at a time, or, for "reduce motion", stacked with nothing moving."""
+    t = next(iter(pins.values())).t
+    n, row, gap = len(slides), 290, 14
+    h = row + 26 if sliding else row * n
+    chars, css, out = {k: set() for k in FACES}, [], []
+    for k, names in enumerate(slides):
+        width = sum(pins[p].w for p in names) + 4 * (len(names) - 1)
+        x = (k * (w + gap) if sliding else 0) + (w - width) / 2
+        for p in names:
+            body, style = scoped(pins[p], p)
+            css.append(style)
+            for f in FACES:
+                chars[f] |= pins[p].chars[f]
+            y = (row - pins[p].h) / 2 + (0 if sliding else k * row)
+            out.append(f'<svg x="{x:g}" y="{y:g}" width="{pins[p].w}" height="{pins[p].h}" viewBox="0 0 {pins[p].w} {pins[p].h}">{body}</svg>')
+            x += pins[p].w + 4
+    inner = "".join(out)
+    if sliding:
+        again = "".join(re.sub(r'^<svg x="([^"]+)"', lambda m: f'<svg x="{float(m.group(1)) + n * (w + gap):g}"', s) for s in out[:len(slides[0])])
+
+        def steps(size):
+            return "".join(f"{k / n * 100:.2f}%{{transform:translateX({k * size}px);animation-timing-function:linear}}"
+                           f"{(k + .86) / n * 100:.2f}%{{transform:translateX({k * size}px);animation-timing-function:cubic-bezier(.6,0,.25,1)}}" for k in range(n))
+
+        dot, x0 = 18, w / 2 - (n - 1) * 9
+        css.append(f".deck{{animation:deck {n * SECONDS}s infinite}}@keyframes deck{{{steps(-(w + gap))}100%{{transform:translateX({-n * (w + gap)}px)}}}}"
+                   f".dot{{animation:dot {n * SECONDS}s infinite}}@keyframes dot{{{steps(dot)}100%{{transform:none}}}}")
+        inner = (f'<clipPath id="window"><rect width="{w}" height="{row}"/></clipPath><g clip-path="url(#window)"><g class="deck">{inner}{again}</g></g>'
+                 + "".join(f'<circle cx="{x0 + k * dot:g}" cy="{row + 12}" r="3.5" fill="{t["lilac"]}"/>' for k in range(n))
+                 + f'<circle cx="{x0:g}" cy="{row + 12}" r="5" fill="{t["gold"]}" class="dot"/>')
+    label = "Projects, one slide at a time. " + " ".join(pins[p].label for names in slides for p in names)
+    return svg(w, h, label, fonts(chars) + "".join(css), inner)
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    now = json.loads((ROOT / "now.json").read_text(encoding="utf-8"))
-    builders = {"hero": hero, "cardiosim": cardiosim, "rag": rag, "roboforge": roboforge, "ham10000": ham,
-                "lesion": lesion, "coldstart": coldstart, "tweets": tweets, "debatebot": debatebot,
-                "bench": lambda t: bench(t, now), "algoviz": algoviz, "sysplay": sysplay, "attendly": attendly}
-    for name, build in builders.items():
-        for theme, t in THEMES.items():
-            (OUT / f"{name}-{theme}.svg").write_text(build(t).render(), encoding="utf-8")
+    now, private = (json.loads((ROOT / f).read_text(encoding="utf-8")) for f in ("now.json", "private.json"))
+    builders = {"cardiosim": cardiosim, "rag": rag, "roboforge": roboforge, "ham10000": ham, "lesion": lesion, "coldstart": coldstart,
+                "tweets": tweets, "debatebot": debatebot, "algoviz": algoviz, "sysplay": sysplay, "attendly": attendly}
+    for theme, t in THEMES.items():
+        pins = {name: build(t) for name, build in builders.items()}
+        pictures = {"hero": hero(t).render(), "bench": bench(t, now).render(), "wrapped": wrapped(t, private).render(),
+                    "projects": deck(pins, SLIDES, 820), "projects-phone": deck(pins, PHONE_SLIDES, 546),
+                    "projects-still": deck(pins, SLIDES, 820, sliding=False)}
+        for name, picture in pictures.items():
+            (OUT / f"{name}-{theme}.svg").write_text(picture, encoding="utf-8")
     print("cards ->", OUT)
 
 
