@@ -1,19 +1,25 @@
 <!-- Copyright (c) 2026 Janat Yasser. All rights reserved. -->
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/hero-dark.svg"><img src="assets/cards/hero-light.svg" alt="Janat Yasser. i code occasionally. Fig. 1: on HAM10000 skin lesions, a model validated on a leaky split scored 0.853 on validation and 0.716 on the official test set (mean of three seeds); split by lesion, 0.779 and 0.731." width="100%"></picture>
+<img src="assets/cards/hero.svg" width="100%" alt="Janat Yasser. i code occasionally. My GitHub calendar, year by year, in purple.">
 
-<p>
-<a href="https://github.com/Janat-Yasser/heart_simulator"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/cardiosim-dark.svg"><img src="assets/cards/cardiosim-light.svg" alt="CardioSim: a bedside ECG monitor whose CNN catches 91% of ventricular beats, 90% precise, on unseen patients" width="49%"></picture></a>
-<a href="https://github.com/Janat-Yasser/rag-faithfulness-detector"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/rag-dark.svg"><img src="assets/cards/rag-light.svg" alt="RAG Faithfulness Detector: 46% to 86% on a held-out set" width="49%"></picture></a>
+<p align="center">
+<a href="https://github.com/Janat-Yasser/heart_simulator"><img src="assets/cards/cardiosim.svg" width="408" alt="CardioSim: an ECG monitor whose CNN catches 91% of ventricular beats, 90% precise, on unseen patients"></a>
+<a href="https://github.com/Janat-Yasser/rag-faithfulness-detector"><img src="assets/cards/rag.svg" width="408" alt="RAG Faithfulness Detector: from 46% to 86% on a held-out set"></a>
+<a href="https://janat-yasser.github.io/Roboforge/demo/simulate/"><img src="assets/cards/roboforge.svg" width="408" alt="RoboForge: describe a robot, get firmware and ROS 2 code, watch it drive in a simulator"></a>
+<a href="https://github.com/Janat-Yasser/ham10000"><img src="assets/cards/ham10000.svg" width="408" alt="How much does a leaky split lie? Validation overstates the real score by 11.7 points split by image, 4.8 split by lesion"></a>
 </p>
-<p>
-<a href="https://janat-yasser.github.io/Roboforge/demo/simulate/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/roboforge-dark.svg"><img src="assets/cards/roboforge-light.svg" alt="RoboForge: describe a robot, get firmware and ROS 2 code, watch it drive in a simulator" width="49%"></picture></a>
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/bench-dark.svg"><img src="assets/cards/bench-light.svg" alt="What I'm working on now" width="49%"></picture>
+<p align="center">
+<a href="https://janat-yasser.github.io/algoviz/"><img src="assets/cards/algoviz.svg" width="270" alt="AlgoViz, live: sorts, paths and trees, step by step"></a>
+<a href="https://janat-yasser.github.io/sysplay/"><img src="assets/cards/sysplay.svg" width="270" alt="Systems Playground, live: Huffman, a key-value store, packets"></a>
+<a href="https://janat-yasser.github.io/attendly/"><img src="assets/cards/attendly.svg" width="270" alt="Attendly, live: attendance, warned before the limit"></a>
 </p>
-<p>
-<a href="https://janat-yasser.github.io/algoviz/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/algoviz-dark.svg"><img src="assets/cards/algoviz-light.svg" alt="AlgoViz, live" width="32%"></picture></a>
-<a href="https://janat-yasser.github.io/sysplay/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/sysplay-dark.svg"><img src="assets/cards/sysplay-light.svg" alt="Systems Playground, live" width="32%"></picture></a>
-<a href="https://janat-yasser.github.io/attendly/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/attendly-dark.svg"><img src="assets/cards/attendly-light.svg" alt="Attendly, live" width="32%"></picture></a>
-</p>
+
+### Now
+
+<!-- NOW:START -->
+`running` &nbsp;**The skin-lesion model, as a live API** &nbsp;ONNX, FastAPI, Docker, monitored. Deploying.<br>
+`done` &nbsp;**What Arabic sentiment costs to run** &nbsp;int8 halves latency, and broke 4 of 6 models.<br>
+`done` &nbsp;**HAM10000, five draws per split** &nbsp;The leak inflates validation by 11.7 points.<br>
+<!-- NOW:END -->
 
 ### Lab log
 
@@ -26,6 +32,5 @@
 `Nov 09` &nbsp;**[ham10000](https://github.com/Janat-Yasser/ham10000)** &nbsp;Where the leak sits: leaked validation images by class, and their recall<br>
 <!-- LOG:END -->
 
-<sub>The log above is written by a GitHub Action from my latest public commits. Every number on these cards comes from the linked repository, and each card is a hand-drawn SVG that respects “reduce motion”.<br>
-Also here: <a href="https://github.com/Janat-Yasser/ham10000">ham10000</a> (how much a leaky train/validation split inflates reported accuracy) · <a href="https://github.com/Janat-Yasser/rag-faithfulness-detector">RAG Faithfulness Detector</a> (whether an answer that claims to be grounded actually is).<br>
-Code in these repositories is public to read, not licensed for reuse. © 2026 Janat Yasser.</sub>
+<br>
+<sub>The calendar and log update themselves every day. Code here is public to read, not licensed for reuse. © 2026 Janat Yasser.</sub>

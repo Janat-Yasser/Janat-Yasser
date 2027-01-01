@@ -1,5 +1,5 @@
 # Copyright (c) 2026 Janat Yasser. All rights reserved.
-# Keeps the profile current: the lab log every day, the cards whenever now.json or the drawing code changes.
+# Keeps the profile current: the calendar and the lab log every day, the cards whenever now.json or the drawing code changes.
 name: Profile
 
 on:
@@ -23,14 +23,18 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install fonttools brotli
+      - run: python scripts/fetch_contributions.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - run: python scripts/build_cards.py
       - run: python scripts/update_log.py
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Commit if anything changed
         run: |
-          git config user.name "Janat-Yasser"
-          git config user.email "Janat-Yasser@users.noreply.github.com"
-          git add README.md assets/cards
+          # Committed as the bot: under my name, each update would add a contribution to the calendar it draws.
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md assets/cards data
           git diff --cached --quiet || git commit -m "Update lab log and cards"
           git push

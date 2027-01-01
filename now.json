@@ -1,5 +1,5 @@
 {
-  "updated": "Nov 8, 2026",
+  "updated": "Dec 23, 2026",
   "items": [
     {
       "title": "The skin-lesion model, as a live API",
@@ -12,8 +12,8 @@
       "status": "done"
     },
     {
-      "title": "HAM10000, three seeds per split",
-      "detail": "The leak inflates validation by 13.7 points.",
+      "title": "HAM10000, five draws per split",
+      "detail": "The leak inflates validation by 11.7 points.",
       "status": "done"
     }
   ]
