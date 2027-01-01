@@ -5,13 +5,13 @@ Draws the profile README as a winter pinboard, in a light and a dark version.
     python scripts/build_cards.py        ->  assets/cards/*.svg
 
 Every pin is a plain SVG with its own CSS animations, so it plays inside a
-GitHub README (which allows no JavaScript). It snows in all of them. Fonts are
+GitHub README (which allows no JavaScript). It snows in the header and the slides. Fonts are
 subset to the characters each pin uses and embedded, so the pins look the same
 everywhere. Under "reduce motion" nothing moves and each pin shows a complete
 still frame.
 
-The projects are a slideshow: one picture that slides through all the pins, with
-a narrower version for phones and a stacked, unmoving one for "reduce motion".
+The projects are a slideshow: one picture, one project at a time, with a version
+with larger words for phones and a stacked, unmoving one for "reduce motion".
 "On the bench" is drawn from now.json and "Still wrapped" from private.json
 (names and dates only), so updating them means editing those files.
 
@@ -22,6 +22,7 @@ import io
 import json
 import random
 import re
+import textwrap
 from pathlib import Path
 from xml.sax.saxutils import escape
 
@@ -115,14 +116,13 @@ class Pin:
                  f'fill="{self.t["snow"]}" opacity="{opacity}">{dots}<g transform="translate(0 {-h})">{dots}</g></g></g>')
         self.css.append(f".fall{{animation:fall 20s linear infinite}}@keyframes fall{{to{{transform:translateY({h}px)}}}}")
 
-    def words(self, title, lines, note, size=23):
-        """The snowdrift, and everything under it."""
+    def words(self, title, sentence, big):
+        """The snowdrift, and under it a title and one sentence. `big` sets them larger, for small screens."""
         w, a = self.w, self.art
         self.add(f'<path d="M0 {a}C{w * .18:.0f} {a - 15} {w * .32:.0f} {a - 9} {w * .5:.0f} {a}S{w * .84:.0f} {a + 9} {w} {a - 7}V{self.h}H0Z" fill="{self.t["card"]}"/>')
-        self.text(24, a + 36, title, "Fr", size, "ink")
-        for i, l in enumerate(lines):
-            self.text(24, a + 60 + i * 19, l)
-        self.text(24, self.h - 20, note, "Ca", 17, "goldtext")
+        self.text(26, a + (39 if big else 31), title, "Fr", 30 if big else 21, "ink")
+        for i, l in enumerate(textwrap.wrap(sentence, 50) if big else [sentence]):
+            self.text(26, a + (67 + i * 24 if big else 51), l, "Nu", 20 if big else 11.8)
 
     def body(self):
         return ("".join(self.parts) + f'</g><rect x="4.75" y="4.75" width="{self.w - 9.5}" height="{self.h - 9.5}" rx="23.5" fill="none" '
@@ -238,7 +238,10 @@ def hero(t):
     return c
 
 
-# ---------------------------------------------------------------- wide pins
+SLIDE_H = {False: 222, True: 272}  # with small words, with big ones
+
+
+# ---------------------------------------------------------------- slides
 def ecg_beat(x, v=False, b=92):
     """One beat starting at x, 64 px wide. Normal: P, narrow QRS, T. V: no P, wide tall QRS, inverted T."""
     if not v:
@@ -246,8 +249,8 @@ def ecg_beat(x, v=False, b=92):
     return f"M{x} {b} l10 0 l6 7 l9 -62 l10 82 l7 -27 q8 16 16 0 l6 0"
 
 
-def cardiosim(t):
-    c = Pin(546, 290, t, "CardioSim: an ECG trace scrolling through falling snow, its ventricular beats in gold. "
+def cardiosim(t, big):
+    c = Pin(546, SLIDE_H[big], t, "CardioSim: an ECG trace scrolling through falling snow, its ventricular beats in gold. "
                          "91% of ventricular beats caught, 90% precise, on unseen patients.", "ice", 154)
     seq, w = "NNNVNNNNVNNN", 64
     period = len(seq) * w
@@ -260,13 +263,12 @@ def cardiosim(t):
     c.css.append(f".scroll{{animation:scroll 13s linear infinite}}@keyframes scroll{{to{{transform:translateX(-{period}px)}}}}")
     c.add(f'<g class="scroll" fill="none" stroke-linejoin="round" stroke-linecap="round"><path d="{"".join(normal)}" stroke="{t["blue"]}" stroke-width="2.4"/>'
           f'<path d="{"".join(ventric)}" stroke="{t["gold"]}" stroke-width="3"/>{"".join(notes)}</g>')
-    c.words("CardioSim", ["An ECG monitor whose CNN labels every heartbeat. On patients it had never",
-                          "seen, it catches 91% of ventricular beats and is right 90% of the time."], "python, pyqt5 & a paper", 26)
+    c.words("CardioSim", "An ECG monitor that catches 91% of ventricular beats, on patients it had never seen.", big)
     return c
 
 
-def roboforge(t):
-    c = Pin(546, 290, t, "RoboForge: a small robot drives through the snow between pine trees, following a dashed trail.", "dawn", 154)
+def roboforge(t, big):
+    c = Pin(546, SLIDE_H[big], t, "RoboForge: a small robot drives through the snow between pine trees, following a dashed trail.", "dawn", 154)
     route = "M70 116C130 128 170 120 210 92S300 36 370 50S486 70 470 102S350 132 290 118S150 66 96 64S30 104 70 116Z"
     c.add(f'<path d="{route}" fill="none" stroke="{t["purple"]}" stroke-width="2" stroke-dasharray="1 8" stroke-linecap="round"/>')
     for x, b, h in [(150, 108, 46), (232, 46, 36), (396, 106, 50), (420, 110, 36), (40, 62, 40), (512, 66, 48), (322, 98, 34)]:
@@ -277,18 +279,18 @@ def roboforge(t):
           f'<circle cy="-21" r="2.6" fill="{t["gold"]}" class="tw"/><rect x="-13" y="-13" width="26" height="19" rx="7.5" fill="{t["card"]}" stroke="{t["gold"]}" stroke-width="2.2"/>'
           f'<circle cx="-4.5" cy="-4" r="2" fill="{t["ink"]}"/><circle cx="4.5" cy="-4" r="2" fill="{t["ink"]}"/>'
           f'<circle cx="-7" cy="8" r="4" fill="{t["purple"]}"/><circle cx="7" cy="8" r="4" fill="{t["purple"]}"/></g>')
-    c.words("RoboForge", ["Describe a robot once and get its firmware, ROS 2 packages and wiring",
-                          "docs. Then watch it drive around before you build it."], "typescript, next.js & a live demo", 26)
+    c.words("RoboForge", "Describe a robot, get its code, and watch it drive before you build it.", big)
     return c
 
 
-# ---------------------------------------------------------------- small pins
-def rag(t):
-    c = Pin(270, 290, t, "RAG Faithfulness Detector: two mugs, filled to 46% for version 1 and 86% for version 2, its accuracy on a held-out set.", "lilac", 154)
+def rag(t, big):
+    c = Pin(546, SLIDE_H[big], t, "RAG Faithfulness Detector: two mugs, filled to 46% for version 1 and 86% for version 2, its accuracy on a held-out set.", "lilac", 154)
     c.css.append(".fill{transform-box:fill-box;transform-origin:center bottom;animation:fill 1.8s cubic-bezier(.3,.8,.2,1) both}@keyframes fill{from{transform:scaleY(0)}}"
                  ".steam{animation:steam 4s ease-in-out infinite}@keyframes steam{0%{opacity:0;transform:translateY(5px)}50%{opacity:.8}100%{opacity:0;transform:translateY(-7px)}}")
+    for x, b, h in [(44, 160, 78), (92, 158, 52), (462, 160, 56), (508, 158, 86)]:
+        c.add(pine(x, b, h, t["pines"][1], t["pale"]))
     top, mh, mw = 56, 70, 56  # the level in each mug is its score
-    for i, (x, v, name, col) in enumerate([(50, .46, "v1", "lilac"), (150, .86, "v2", "purple")]):
+    for i, (x, v, name, col) in enumerate([(178, .46, "v1", "lilac"), (300, .86, "v2", "purple")]):
         c.add(f'<clipPath id="m{i}"><path d="M{x} {top}h{mw}v{mh - 12}q0 12 -12 12h{24 - mw}q-12 0 -12 -12Z"/></clipPath>'
               f'<path d="M{x + mw} {top + 16}h6q12 0 12 14t-12 14h-6" fill="none" stroke="{t["pale"]}" stroke-width="5"/>'
               f'<g clip-path="url(#m{i})"><rect x="{x}" y="{top}" width="{mw}" height="{mh}" fill="{t["track"]}" opacity=".6"/>'
@@ -298,15 +300,16 @@ def rag(t):
         c.text(x + mw / 2, top - 30, name, "Ca", 18, "ink", "middle")
         for k in (-8, 8):
             c.add(f'<path d="M{x + mw / 2 + k} {top - 7}q-4 -5 0 -9t0 -8" fill="none" stroke="{t["pale"]}" stroke-width="2" stroke-linecap="round" class="steam" style="{delay(-(i + k) % 4)}"/>')
-    c.words("RAG Faithfulness", ["Does an AI answer say what its", "sources say? Held-out accuracy,", "from 46% to 86%."], "")
-    c.parts.pop()  # three lines, no note
+    c.words("RAG Faithfulness", "Does an AI answer say what its sources say? This one checks, and got from 46% to 86%.", big)
     return c
 
 
-def ham(t):
-    c = Pin(270, 290, t, "The Leaky Split: two slopes. Split by image, balanced accuracy drops from 0.845 on validation to 0.728 on the official test. "
+def ham(t, big):
+    c = Pin(546, SLIDE_H[big], t, "The Leaky Split: two slopes. Split by image, balanced accuracy drops from 0.845 on validation to 0.728 on the official test. "
                          "Split by lesion, from 0.770 to 0.722.", "mist", 154)
-    x0, x1 = 84, 200
+    for x, b, h in [(38, 160, 70), (500, 158, 84), (460, 160, 46)]:
+        c.add(pine(x, b, h, t["pines"][1], t["pale"]))
+    x0, x1 = 170, 390
 
     def y(v):
         return 112 - (v - .72) / .125 * 70
@@ -323,78 +326,12 @@ def ham(t):
         c.text(x0 - 11, round(ya, 1) - 1, name, "Nu7", 11.5, "ink", "end")
         c.text(x0 - 11, round(ya, 1) + 12, f"{v0:.3f}", "Nu", 11.5, "ink", "end")
         c.text(x1 + 11, round(yb, 1) + dy, f"{v1:.3f}", "Nu", 11.5, "ink")
-    c.words("The Leaky Split", ["Same mole on both sides of a", "split? Validation overstates the", "real score by 11.7 points."], "")
-    c.parts.pop()
+    c.words("The Leaky Split", "One careless split, and validation flatters the model by 11.7 points.", big)
     return c
 
 
-def algoviz(t):
-    c = Pin(270, 272, t, "AlgoViz: a row of pine trees sorting itself from shortest to tallest.", "ice", 142)
-    hs = [5, 2, 7, 3, 6, 1, 4]
-    order, frames = list(range(len(hs))), [list(range(len(hs)))]
-    for i in range(len(hs)):
-        j = min(range(i, len(hs)), key=lambda k: hs[order[k]])
-        if i != j:
-            order[i], order[j] = order[j], order[i]
-            frames.append(order[:])
-    total, gap = len(frames) + 2.5, 33
-    for b, h in enumerate(hs):
-        pos = [(f.index(b) - b) * gap for f in frames]
-        keys = "".join(f"{(k - .45) / total * 100:.1f}%{{transform:translateX({pos[k - 1]}px)}}{k / total * 100:.1f}%{{transform:translateX({pos[k]}px)}}"
-                       for k in range(1, len(pos)) if pos[k] != pos[k - 1])
-        c.css.append(f"@keyframes b{b}{{0%{{transform:none}}{keys}95%{{transform:translateX({pos[-1]}px)}}100%{{transform:none}}}}"
-                     f".b{b}{{animation:b{b} {total * 1.1:.1f}s ease-in-out infinite}}")
-        x, tall = 36 + b * gap, 26 + h * 11
-        col = t[("blue", "purple", "lilac", "ice")[b % 4]]
-        star = f'<circle cx="{x}" cy="{132 - tall}" r="3.2" fill="{t["gold"]}" class="tw" style="{delay(-b * .5)}"/>'
-        c.add(f'<g class="b{b}">{pine(x, 132, tall, col, t["pale"], star)}</g>')
-    c.words("AlgoViz", ["Sorts, paths and trees, one", "step at a time."], "come play, it's live")
-    return c
-
-
-def sysplay(t):
-    c = Pin(270, 272, t, "Systems Playground: a Huffman tree hung with baubles. Its sample sentence comes out 44% smaller.", "lilac", 142)
-    nodes = {"r": (112, 24), "a": (68, 60), "b": (156, 60), "c": (44, 102), "d": (90, 102), "e": (134, 102), "f": (180, 102)}
-    c.css.append(".hang{transform-origin:112px 0;animation:hang 5s ease-in-out infinite alternate}@keyframes hang{from{transform:rotate(-2.2deg)}to{transform:rotate(2.2deg)}}")
-    c.add(f'<g class="hang"><path d="M112 -6V24" stroke="{t["pale"]}" stroke-width="1.8"/>')
-    for a, b, bit in [("r", "a", "0"), ("r", "b", "1"), ("a", "c", "0"), ("a", "d", "1"), ("b", "e", "0"), ("b", "f", "1")]:
-        (xa, ya), (xb, yb) = nodes[a], nodes[b]
-        c.add(f'<path d="M{xa} {ya}L{xb} {yb}" stroke="{t["pale"]}" stroke-width="1.8"/>')
-        c.text((xa + xb) / 2 + (-9 if bit == "0" else 9), (ya + yb) / 2 + 2, bit, "Nu7", 11, "ink", "middle")
-    for k, (x, y) in nodes.items():
-        r, col = (9, {"c": "gold", "d": "purple", "e": "blue", "f": "gold"}[k]) if k in "cdef" else (5, "pale")
-        c.add(f'<circle cx="{x}" cy="{y}" r="{r}" fill="{t[col]}"/>')
-        if r == 9:
-            c.add(f'<circle cx="{x - 3}" cy="{y - 3}" r="2" fill="#fff" opacity=".7"/>')
-    c.add("</g>")
-    c.text(222, 42, "44%", "Ca", 28, "goldtext", "middle")
-    c.text(222, 59, "smaller!", "Ca", 17, "ink", "middle")
-    c.words("Systems Playground", ["Huffman codes, a key-value", "store and wandering packets."], "come play, it's live", 21.5)
-    return c
-
-
-def attendly(t):
-    c = Pin(270, 272, t, "Attendly: four strings of lights, one per student, a bulb for each class attended. "
-                         "The string with the most dark bulbs glows gold, a warning before the absence limit.", "dawn", 142)
-    absent = {(2, 2), (2, 5), (2, 7), (2, 9), (0, 6), (3, 3)}
-    for r in range(4):
-        y0, dip = 20 + r * 27, 13
-        c.add(f'<path d="M-4 {y0}Q135 {y0 + 2 * dip} 274 {y0}" fill="none" stroke="{t["pale"]}" stroke-width="1.4" opacity=".7"/>')
-        for k in range(11):
-            u = (k + .9) / 11.8
-            x, y = -4 + 278 * u, y0 + 4 * dip * u * (1 - u) + 5
-            if (r, k) in absent:
-                c.add(f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="3.6" ry="4.8" fill="none" stroke="{t["ink"]}" stroke-width="1.2" opacity=".55"/>')
-                continue
-            col = t["gold"] if r == 2 else t[("blue", "purple")[(k + r) % 2]]
-            c.add(f'<g class="tw" style="{delay(-(k * 1.3 + r) % 3.6 - 3.6)}"><circle cx="{x:.0f}" cy="{y:.0f}" r="9" fill="{col}" opacity=".22"/>'
-                  f'<ellipse cx="{x:.0f}" cy="{y:.0f}" rx="3.8" ry="5" fill="{col}"/></g>')
-    c.words("Attendly", ["Attendance that warns you", "before you hit the limit."], "come play, it's live")
-    return c
-
-
-def coldstart(t):
-    c = Pin(546, 290, t, "Cold Starts: guests wait in the snow while an inn lights its rooms one by one. When a rush starts, 15.5% of requests wait; "
+def coldstart(t, big):
+    c = Pin(546, SLIDE_H[big], t, "Cold Starts: guests wait in the snow while an inn lights its rooms one by one. When a rush starts, 15.5% of requests wait; "
                          "with 45 containers always warm, 1.2% do, for 3.6 times the container-hours.", "mist", 154)
     for x, b, h in [(40, 156, 74), (78, 158, 50), (500, 156, 82), (462, 158, 48)]:
         c.add(pine(x, b, h, t["pines"][1], t["pale"]))
@@ -418,13 +355,12 @@ def coldstart(t):
               f'<circle cx="{x}" cy="{150 - h}" r="6.5" fill="{t["pale"]}"/><path d="M{x - 7} {148 - h}a7 7.5 0 0 1 14 0Z" fill="{t["wood"]}"/>'
               f'<circle cx="{x}" cy="{139 - h}" r="2.4" fill="{t["pale"]}"/></g>')
     c.text(382, 92, "brr, 15.5% of us wait", "Ca", 18, "ink", "middle")
-    c.words("Cold Starts", ["What if every server was a room at an inn? When a rush starts, 15.5% of guests",
-                            "wait in the snow. Keep 45 rooms warm and 1.2% do, for 3.6x the bill."], "plain python & a report", 26)
+    c.words("Cold Starts", "When a rush starts, 15.5% of requests wait in the cold. What does it cost to fix?", big)
     return c
 
 
-def lesion(t):
-    c = Pin(546, 290, t, "Lesion Service: a photo of a mole in a snow globe, and the model's real answer: ordinary mole 75%, actinic keratosis 24%, "
+def lesion(t, big):
+    c = Pin(546, SLIDE_H[big], t, "Lesion Service: a photo of a mole in a snow globe, and the model's real answer: ordinary mole 75%, actinic keratosis 24%, "
                          "five others share 1%. A research demo, not a medical device.", "lilac", 154)
     a, b = t["skies"]["ice"]
     c.add(f'<linearGradient id="ball" x2="0" y2="1"><stop stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient>'
@@ -450,121 +386,50 @@ def lesion(t):
         c.add(f'<rect x="226" y="{y + 7}" width="230" height="11" rx="5.5" fill="{t["track"]}" opacity=".6"/>'
               f'<rect x="226" y="{y + 7}" width="{max(230 * v / 100, 2.3):.1f}" height="11" rx="{5.5 if v > 5 else 1.1}" fill="{t[col]}" class="grow" style="{delay(.3 + i * .25)}"/>')
         c.text(470, y + 17, f"{v}%", "Nu7", 14, "ink")
-    c.words("Lesion Service", ["The Leaky Split's model, out of the notebook: send a photo, get seven calibrated",
-                               "probabilities in 17 ms, with no GPU. A research demo, not a medical device."], "fastapi, onnx & docker", 26)
+    c.words("Lesion Service", "A photo in, seven calibrated probabilities out. A research demo, not a medical device.", big)
     return c
 
 
-def bird(x, y, col, t, flip=1, d=0.0):
-    return (f'<g transform="translate({x} {y}) scale({flip} 1)"><g class="bob" style="{delay(-d)}"><path d="M-14 4L-30 12L-15 13Z" fill="{t[col]}"/>'
-            f'<ellipse rx="17" ry="15" fill="{t[col]}"/><path d="M-10 0q8 -5 12 3t-12 7q-6 -4 0 -10Z" fill="{t["ink"]}" opacity=".18"/>'
-            f'<path d="M15 -5l9 4l-9 3Z" fill="{t["gold"]}"/><circle cx="8" cy="-5" r="2" fill="{t["card"]}"/></g></g>')
-
-
-def tweets(t):
-    c = Pin(270, 290, t, "Tweet Moods: two birds on a branch. Transformers beat counting words by 11 points in English and 14 in Egyptian Arabic.", "ice", 154)
-    c.css.append(".bob{animation:bob 2.6s ease-in-out infinite}@keyframes bob{0%,100%{transform:none}50%{transform:translateY(-3px)}}")
-    c.add(f'<path d="M-4 124Q90 110 150 118T274 108" fill="none" stroke="{t["wood"]}" stroke-width="6" stroke-linecap="round"/>'
-          f'<path d="M-4 120.500Q90 106.500 150 114.500T274 104.500" fill="none" stroke="{t["pale"]}" stroke-width="2.6" stroke-linecap="round"/>'.replace(".500", ".5"))
-    for x, y, col, f, d, n, lab in [(74, 99, "blue", 1, 0, "+11", "english"), (194, 97, "purple", -1, 1.1, "+14", "egyptian arabic")]:
-        c.add(bird(x, y, col, t, f, d))
-        c.add(f'<rect x="{x - 29}" y="26" width="58" height="35" rx="15" fill="{t["card"]}"/><path d="M{x + 2 * f} 58l{9 * f} 13l{5 * f} -14Z" fill="{t["card"]}"/>')
-        c.text(x, 50, n, "Nu7", 18, "ink", "middle")
-        c.text(x, 20, lab, "Ca", 16, "ink", "middle")
-    c.words("Tweet Moods", ["Reading feelings in two", "languages. Points gained over", "just counting words."], "")
-    c.parts.pop()
+# ---------------------------------------------------------------- two quiet cards: nothing moves here
+def quiet(t, title, note, label, sky):
+    c = Pin(410, 176, t, label)
+    a, b = t["skies"][sky]
+    c.add(f'<linearGradient id="sky" x2="1" y2=".5"><stop stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient><rect width="410" height="176" fill="url(#sky)"/>')
+    c.text(28, 42, title, "Fr", 21, "ink")
+    c.text(382, 41, note, "Ca", 16, "ink", "end")
     return c
 
 
-def snowman(x, base, scarf, t, flip=1):
-    sh = t["lilac"]
-    return (f'<g transform="translate({x} {base}) scale({flip} 1)"><circle cy="-20" r="23" fill="{t["pale"]}" stroke="{sh}"/><circle cy="-52" r="15" fill="{t["pale"]}" stroke="{sh}"/>'
-            f'<path d="M19 -28L37 -42M32 -38l7 2M32 -38l1 -8" stroke="{t["wood"]}" stroke-width="2.4" stroke-linecap="round" fill="none"/>'
-            f'<path d="M-13 -42q13 8 26 0v6q-13 8 -26 0Z" fill="{t[scarf]}"/><path d="M-9 -38l-4 17l7 1l4 -16Z" fill="{t[scarf]}"/>'
-            f'<circle cx="3" cy="-56" r="1.9" fill="#2a2140"/><circle cx="10" cy="-56" r="1.9" fill="#2a2140"/><path d="M7 -52l14 3l-14 2Z" fill="{t["gold"]}"/>'
-            f'<circle cx="3" cy="-24" r="1.9" fill="#2a2140"/><circle cx="3" cy="-15" r="1.9" fill="#2a2140"/>'
-            f'<path d="M-12 -65h24M-8 -65v-13q8 -3 16 0v13" fill="{t["wood"]}" stroke="{t["wood"]}" stroke-width="3" stroke-linejoin="round"/></g>')
-
-
-def debatebot(t):
-    c = Pin(270, 290, t, "DebateBot: two snowmen arguing, one in a gold scarf and one in a purple scarf, taking turns.", "dawn", 154)
-    c.css.append(".say{transform-box:fill-box;transform-origin:center bottom;animation:say 5s ease-in-out infinite}"
-                 "@keyframes say{0%,42%{transform:scale(1);opacity:1}50%,92%{transform:scale(.72);opacity:.45}100%{transform:scale(1);opacity:1}}")
-    for x, f, scarf, word, d in [(66, 1, "gold", "yes!", 0), (204, -1, "purple", "nope.", -2.5)]:
-        c.add(snowman(x, 150, scarf, t, f))
-        bx = x + 24 * f
-        c.add(f'<g class="say" style="{delay(d)}"><rect x="{bx - 31}" y="18" width="62" height="32" rx="15" fill="{t["card"]}"/><path d="M{bx - 8 * f} 47l{-7 * f} 12l{16 * f} -11Z" fill="{t["card"]}"/>')
-        c.text(bx, 41, word, "Ca", 21, "ink", "middle")
-        c.add("</g>")
-    c.words("DebateBot", ["Pick a side and an AI argues", "the other, from set notes. Then", "a judge scores you both."], "")
-    c.parts.pop()
-    return c
-
-
-# ---------------------------------------------------------------- on the bench: cards that slide
-def bench(t, now):
-    items = now["items"][:3]
-    w, h, step = 820, 172, 560
-    c = Pin(w, h, t, "On the bench: " + "; ".join(f"{i['title']} ({i['status']}). {i['detail']}" for i in items))
-    a, b = t["skies"]["mist"]
-    c.add(f'<linearGradient id="sky" x2="1" y2=".4"><stop stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient><rect width="{w}" height="{h}" fill="url(#sky)"/>')
-    for x, ht in [(40, 46), (66, 62), (96, 40)]:
-        c.add(pine(x, 158, ht, t["pines"][0], t["pale"]))
-    c.add(f'<path d="M0 150C90 138 170 160 260 152S600 140 820 156V172H0Z" fill="{t["bank"]}"/>')
-    c.snow(60, 1.6, 15, 5, h)
-    c.snow(22, 2.7, 9, 6, h)
-    c.text(34, 56, "On the bench", "Fr", 28, "ink")
-    c.text(35, 82, f"as of {now['updated']}", "Ca", 18, "ink")
-    n = len(items)
-    keys = "".join(f"{(k + .0) / n * 100:.2f}%,{(k + .84) / n * 100:.2f}%{{transform:translateX({-k * step}px)}}" for k in range(n))
-    c.css.append(SPIN + f".slide{{animation:slide {n * 4.5}s cubic-bezier(.6,0,.3,1) infinite}}@keyframes slide{{{keys}100%{{transform:translateX({-n * step}px)}}}}"
-                 f".still{{display:none}}{STILL}{{.slide{{display:none}}.still{{display:inline}}}}")
-    c.add(f'<clipPath id="win"><rect x="262" y="14" width="{w - 262 - 4}" height="{h - 28}"/></clipPath><g clip-path="url(#win)"><g class="slide">')
-    for k, it in enumerate(items + items[:1]):
-        x, run = 270 + k * step, it["status"] == "running"
-        c.add(f'<rect x="{x}" y="24" width="520" height="112" rx="20" fill="{t["card"]}" stroke="{t["line"]}"/>')
-        c.add(flake(x + 44, 80, 18, t["gold"] if run else t[("blue", "blue", "purple")[k % n]], 2, 18))
-        c.text(x + 82, 67, it["title"], "Fr", 22, "ink")
-        c.text(x + 82, 91, it["detail"], "Nu", 15)
-        c.text(x + 82, 117, it["status"], "Ca", 19, "goldtext" if run else "muted")
-    c.add('</g></g><g class="still">')  # without motion: all of them at once
-    for k, it in enumerate(items):
-        y = 22 + k * 40
-        c.add(f'<rect x="270" y="{y}" width="520" height="36" rx="14" fill="{t["card"]}" stroke="{t["line"]}"/>')
-        c.text(286, y + 23, it["title"], "Nu7", 13, "ink")
-        c.text(774, y + 23, it["status"], "Ca", 17, "goldtext" if it["status"] == "running" else "muted", "end")
-    c.add("</g>")
-    return c
-
-
-# ---------------------------------------------------------------- still wrapped: private projects, names and dates only
 def wrapped(t, private):
+    """Private projects: names and dates only."""
     items = private["items"]
-    c = Pin(820, 136, t, "Still wrapped, private for now: " + ", ".join(f"{i['name']} (last commit {i['last']})" for i in items))
-    a, b = t["skies"]["lilac"]
-    c.add(f'<linearGradient id="sky" x2="1" y2=".4"><stop stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient><rect width="820" height="136" fill="url(#sky)"/>')
-    c.snow(64, 1.6, 14, 21, 136)
-    c.add(f'<path d="M0 118C120 106 260 124 420 114S700 106 820 118V136H0Z" fill="{t["bank"]}"/>')
-    c.text(34, 54, "Still wrapped", "Fr", 25, "ink")
-    c.text(35, 79, "private, with their last commits", "Ca", 17, "ink")
-    step = 530 / len(items)
+    c = quiet(t, "Still wrapped", "private, last commits", "Still wrapped, private for now: " + ", ".join(f"{i['name']} (last commit {i['last']})" for i in items), "lilac")
+    c.add(f'<path d="M0 156C70 146 130 160 210 154S350 146 410 156V176H0Z" fill="{t["bank"]}"/>')
+    step = 366 / len(items)
     for i, it in enumerate(items):
-        x, (box, bow) = 262 + step * (i + .5), (("blue", "gold"), ("purple", "pale"), ("gold", "purple"), ("lilac", "gold"), ("ice", "purple"))[i % 5]
-        w, h, y = 38, (30, 26, 32, 27, 30)[i % 5], 116
-        c.text(x, 38, it["name"], "Fr", 18, "ink", "middle")
-        c.text(x, 57, it["last"].lower(), "Ca", 16, "goldtext", "middle")
-        c.add(f'<g class="wig" style="{delay(-i * 1.7)}"><rect x="{x - w / 2:.1f}" y="{y - h}" width="{w}" height="{h}" rx="4" fill="{t[box]}"/>'
+        x, (box, bow) = 22 + step * (i + .5), (("blue", "gold"), ("purple", "pale"), ("gold", "purple"), ("lilac", "gold"), ("ice", "purple"))[i % 5]
+        w, h, y = 36, (28, 25, 31, 26, 29)[i % 5], 156
+        c.text(round(x, 1), 78, it["name"], "Fr", 15.5, "ink", "middle")
+        c.text(round(x, 1), 96, it["last"].lower(), "Ca", 15.5, "goldtext", "middle")
+        c.add(f'<rect x="{x - w / 2:.1f}" y="{y - h}" width="{w}" height="{h}" rx="4" fill="{t[box]}"/>'
               f'<rect x="{x - w / 2 - 2.5:.1f}" y="{y - h - 3}" width="{w + 5}" height="9" rx="3" fill="{t[box]}" stroke="{t["ink"]}" stroke-opacity=".14"/>'
               f'<rect x="{x - 3:.1f}" y="{y - h - 3}" width="6" height="{h + 3}" fill="{t[bow]}"/>'
-              f'<path d="M{x:.1f} {y - h - 3}q-13 -1 -11 -8t11 8q9 -15 11 -8t-11 8Z" fill="{t[bow]}"/></g>')
-    c.css.append(".wig{transform-box:fill-box;transform-origin:center bottom;animation:wig 8.5s ease-in-out infinite}"
-                 "@keyframes wig{0%,88%,100%{transform:none}90%,94%{transform:rotate(-4deg)}92%,96%{transform:rotate(4deg)}}")
+              f'<path d="M{x:.1f} {y - h - 3}q-13 -1 -11 -8t11 8q9 -15 11 -8t-11 8Z" fill="{t[bow]}"/>')
+    return c
+
+
+def bench(t, now):
+    items = now["items"][:3]
+    c = quiet(t, "On the bench", f"as of {now['updated']}", "On the bench: " + "; ".join(f"{i['title']} ({i['status']})" for i in items), "mist")
+    for k, it in enumerate(items):
+        y, run = 82 + k * 31, it["status"] == "running"
+        c.add(flake(36, y - 5, 8, t["gold"] if run else t["purple"], 1.4))
+        c.text(56, y, it["title"], "Nu7", 13.5, "ink")
+        c.text(382, y, it["status"], "Ca", 17, "goldtext" if run else "muted", "end")
     return c
 
 
 # ---------------------------------------------------------------- the slideshow
-SLIDES = [("cardiosim", "rag"), ("ham10000", "lesion"), ("coldstart", "tweets"), ("debatebot", "roboforge"), ("algoviz", "sysplay", "attendly")]
-PHONE_SLIDES = [("cardiosim",), ("rag", "ham10000"), ("lesion",), ("tweets", "debatebot"), ("roboforge",), ("algoviz", "sysplay"), ("coldstart",), ("attendly",)]
 SECONDS = 6  # per slide
 
 
@@ -577,51 +442,59 @@ def scoped(pin, name):
     return body, css
 
 
-def deck(pins, slides, w, sliding=True):
-    """Rows of pins that slide past one at a time, or, for "reduce motion", stacked with nothing moving."""
-    t = next(iter(pins.values())).t
-    n, row, gap = len(slides), 290, 14
-    h = row + 26 if sliding else row * n
-    chars, css, out = {k: set() for k in FACES}, [], []
-    for k, names in enumerate(slides):
-        width = sum(pins[p].w for p in names) + 4 * (len(names) - 1)
-        x = (k * (w + gap) if sliding else 0) + (w - width) / 2
-        for p in names:
-            body, style = scoped(pins[p], p)
-            css.append(style)
-            for f in FACES:
-                chars[f] |= pins[p].chars[f]
-            y = (row - pins[p].h) / 2 + (0 if sliding else k * row)
-            out.append(f'<svg x="{x:g}" y="{y:g}" width="{pins[p].w}" height="{pins[p].h}" viewBox="0 0 {pins[p].w} {pins[p].h}">{body}</svg>')
-            x += pins[p].w + 4
-    inner = "".join(out)
-    if sliding:
-        again = "".join(re.sub(r'^<svg x="([^"]+)"', lambda m: f'<svg x="{float(m.group(1)) + n * (w + gap):g}"', s) for s in out[:len(slides[0])])
+def merged(slides):
+    """Every slide's picture and CSS, ready to place, with one shared set of fonts."""
+    chars, css, bodies = {k: set() for k in FACES}, [], []
+    for name, pin in slides.items():
+        body, style = scoped(pin, name)
+        bodies.append(body)
+        css.append(style)
+        for f in FACES:
+            chars[f] |= pin.chars[f]
+    return bodies, chars, css
 
-        def steps(size):
-            return "".join(f"{k / n * 100:.2f}%{{transform:translateX({k * size}px);animation-timing-function:linear}}"
-                           f"{(k + .86) / n * 100:.2f}%{{transform:translateX({k * size}px);animation-timing-function:cubic-bezier(.6,0,.25,1)}}" for k in range(n))
 
-        dot, x0 = 18, w / 2 - (n - 1) * 9
-        css.append(f".deck{{animation:deck {n * SECONDS}s infinite}}@keyframes deck{{{steps(-(w + gap))}100%{{transform:translateX({-n * (w + gap)}px)}}}}"
-                   f".dot{{animation:dot {n * SECONDS}s infinite}}@keyframes dot{{{steps(dot)}100%{{transform:none}}}}")
-        inner = (f'<clipPath id="window"><rect width="{w}" height="{row}"/></clipPath><g clip-path="url(#window)"><g class="deck">{inner}{again}</g></g>'
-                 + "".join(f'<circle cx="{x0 + k * dot:g}" cy="{row + 12}" r="3.5" fill="{t["lilac"]}"/>' for k in range(n))
-                 + f'<circle cx="{x0:g}" cy="{row + 12}" r="5" fill="{t["gold"]}" class="dot"/>')
-    label = "Projects, one slide at a time. " + " ".join(pins[p].label for names in slides for p in names)
-    return svg(w, h, label, fonts(chars) + "".join(css), inner)
+def place(body, x, y, pin):
+    return f'<svg x="{x}" y="{y}" width="{pin.w}" height="{pin.h}" viewBox="0 0 {pin.w} {pin.h}">{body}</svg>'
+
+
+def slideshow(slides):
+    """One project at a time, sliding past forever."""
+    bodies, chars, css = merged(slides)
+    first = next(iter(slides.values()))
+    t, n, w, h, step = first.t, len(slides), first.w, first.h, first.w + 10
+
+    def steps(size):
+        return "".join(f"{k / n * 100:.2f}%{{transform:translateX({k * size}px);animation-timing-function:linear}}"
+                       f"{(k + .86) / n * 100:.2f}%{{transform:translateX({k * size}px);animation-timing-function:cubic-bezier(.6,0,.25,1)}}" for k in range(n))
+
+    dot, x0 = 14, w / 2 - (n - 1) * 7
+    css.append(f".deck{{animation:deck {n * SECONDS}s infinite}}@keyframes deck{{{steps(-step)}100%{{transform:translateX({-n * step}px)}}}}"
+               f".dot{{animation:dot {n * SECONDS}s infinite}}@keyframes dot{{{steps(dot)}100%{{transform:none}}}}")
+    row = "".join(place(b, k * step, 0, first) for k, b in enumerate(bodies + bodies[:1]))  # the first again, so the loop has no seam
+    dots = "".join(f'<circle cx="{x0 + k * dot:g}" cy="{h + 9}" r="2.6" fill="{t["lilac"]}"/>' for k in range(n))
+    return svg(w, h + 18, "Projects, one at a time. " + " ".join(p.label for p in slides.values()), fonts(chars) + "".join(css),
+               f'<clipPath id="window"><rect width="{w}" height="{h}"/></clipPath><g clip-path="url(#window)"><g class="deck">{row}</g></g>'
+               f'{dots}<circle cx="{x0:g}" cy="{h + 9}" r="3.8" fill="{t["gold"]}" class="dot"/>')
+
+
+def still(slides):
+    """Every slide at once, two to a row, for "reduce motion"."""
+    bodies, chars, css = merged(slides)
+    first = next(iter(slides.values()))
+    w, h = first.w, first.h
+    return svg(w * 2 + 4, h * ((len(slides) + 1) // 2), "Projects. " + " ".join(p.label for p in slides.values()), fonts(chars) + "".join(css),
+               "".join(place(b, k % 2 * (w + 4), k // 2 * h, first) for k, b in enumerate(bodies)))
 
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     now, private = (json.loads((ROOT / f).read_text(encoding="utf-8")) for f in ("now.json", "private.json"))
-    builders = {"cardiosim": cardiosim, "rag": rag, "roboforge": roboforge, "ham10000": ham, "lesion": lesion, "coldstart": coldstart,
-                "tweets": tweets, "debatebot": debatebot, "algoviz": algoviz, "sysplay": sysplay, "attendly": attendly}
+    builders = {"cardiosim": cardiosim, "ham": ham, "roboforge": roboforge, "rag": rag, "coldstart": coldstart, "lesion": lesion}
     for theme, t in THEMES.items():
-        pins = {name: build(t) for name, build in builders.items()}
+        small, big = ({name: build(t, size) for name, build in builders.items()} for size in (False, True))
         pictures = {"hero": hero(t).render(), "bench": bench(t, now).render(), "wrapped": wrapped(t, private).render(),
-                    "projects": deck(pins, SLIDES, 820), "projects-phone": deck(pins, PHONE_SLIDES, 546),
-                    "projects-still": deck(pins, SLIDES, 820, sliding=False)}
+                    "projects": slideshow(small), "projects-phone": slideshow(big), "projects-still": still(big)}
         for name, picture in pictures.items():
             (OUT / f"{name}-{theme}.svg").write_text(picture, encoding="utf-8")
     print("cards ->", OUT)
