@@ -8,6 +8,14 @@
 </p>
 <p align="center">
 <a href="https://github.com/Janat-Yasser/ham10000"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/ham10000-dark.svg"><img src="assets/cards/ham10000-light.svg" alt="How much does a leaky split lie? Validation overstates the real score by 11.7 points split by image, 4.8 split by lesion" width="270"></picture></a>
+<a href="https://github.com/Janat-Yasser/lesion-classifier-service"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/lesion-dark.svg"><img src="assets/cards/lesion-light.svg" alt="Lesion Service: send a photo of a mole, get seven calibrated probabilities in 17 ms. A research demo, not a medical device" width="546"></picture></a>
+</p>
+<p align="center">
+<a href="https://github.com/Janat-Yasser/cold-start"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/coldstart-dark.svg"><img src="assets/cards/coldstart-light.svg" alt="Cold Starts: when a rush starts, 15.5% of requests wait; with 45 containers kept warm, 1.2% do, for 3.6 times the container-hours" width="546"></picture></a>
+<a href="https://github.com/Janat-Yasser/tweet-sentiment"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/tweets-dark.svg"><img src="assets/cards/tweets-light.svg" alt="Tweet Moods: transformers beat counting words by 11 points in English and 14 in Egyptian Arabic" width="270"></picture></a>
+</p>
+<p align="center">
+<a href="https://github.com/Janat-Yasser/debatebot"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/debatebot-dark.svg"><img src="assets/cards/debatebot-light.svg" alt="DebateBot: pick a side, an AI argues the other, and a judge scores you both" width="270"></picture></a>
 <a href="https://janat-yasser.github.io/Roboforge/demo/simulate/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cards/roboforge-dark.svg"><img src="assets/cards/roboforge-light.svg" alt="RoboForge: describe a robot, get firmware and ROS 2 code, watch it drive in a simulator" width="546"></picture></a>
 </p>
 <p align="center">

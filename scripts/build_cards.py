@@ -375,6 +375,114 @@ def attendly(t):
     return c
 
 
+def coldstart(t):
+    c = Pin(546, 290, t, "Cold Starts: guests wait in the snow while an inn lights its rooms one by one. When a rush starts, 15.5% of requests wait; "
+                         "with 45 containers always warm, 1.2% do, for 3.6 times the container-hours.", "mist", 154)
+    for x, b, h in [(40, 156, 74), (78, 158, 50), (500, 156, 82), (462, 158, 48)]:
+        c.add(pine(x, b, h, t["pines"][1], t["pale"]))
+    c.css.append(".lit{animation:lit 12s ease-out infinite}@keyframes lit{0%{opacity:0}4%,90%{opacity:1}100%{opacity:0}}"
+                 ".hop{animation:hop 1.6s ease-in-out infinite}@keyframes hop{0%,70%,100%{transform:none}85%{transform:translateY(-4px)}}")
+    x0, y0 = 118, 46
+    c.add(f'<rect x="{x0 + 146}" y="14" width="13" height="28" rx="2" fill="{t["wood"]}"/><rect x="{x0 + 143}" y="11" width="19" height="6" rx="3" fill="{t["pale"]}"/>'
+          f'<rect x="{x0}" y="{y0 - 8}" width="190" height="130" fill="{t["wood"]}"/>'
+          f'<path d="M{x0 - 14} {y0 - 2}Q{x0 - 12} {y0 - 10} {x0} {y0 - 14}L{x0 + 18} {y0 - 24}H{x0 + 172}L{x0 + 190} {y0 - 14}Q{x0 + 202} {y0 - 10} {x0 + 204} {y0 - 2}Q{x0 + 198} {y0 + 3} {x0 + 190} {y0 - 1}H{x0}Q{x0 - 8} {y0 + 3} {x0 - 14} {y0 - 2}Z" fill="{t["pale"]}"/>')
+    order = [9, 2, 13, 6, 0, 11, 4, 8, 1, 12, 5, 10, 3, 7]
+    for i in range(14):
+        x, y = x0 + 13 + i % 7 * 25, y0 + 12 + i // 7 * 29
+        c.add(f'<rect x="{x}" y="{y}" width="14" height="18" rx="4" fill="{t["ink"]}" opacity=".16"/>')
+        k = order.index(i)
+        anim = f' class="lit" style="{delay(k * .55)}"' if k > 2 else ""
+        c.add(f'<rect x="{x}" y="{y}" width="14" height="18" rx="4" fill="{t["gold"]}"{anim}/>')
+    c.add(f'<path d="M{x0 + 84} 158v-36a11 11 0 0 1 22 0v36Z" fill="{t["purple"]}"/><circle cx="{x0 + 101}" cy="136" r="1.6" fill="{t["gold"]}"/>')
+    for i, col in enumerate(["blue", "purple", "gold", "lilac", "blue"]):  # the queue
+        x, h = 334 + i * 24, (28, 34, 25, 32, 27)[i]
+        c.add(f'<g class="hop" style="{delay(-i * .37)}"><rect x="{x - 8}" y="{152 - h}" width="16" height="{h + 6}" rx="8" fill="{t[col]}"/>'
+              f'<circle cx="{x}" cy="{150 - h}" r="6.5" fill="{t["pale"]}"/><path d="M{x - 7} {148 - h}a7 7.5 0 0 1 14 0Z" fill="{t["wood"]}"/>'
+              f'<circle cx="{x}" cy="{139 - h}" r="2.4" fill="{t["pale"]}"/></g>')
+    c.text(382, 92, "brr, 15.5% of us wait", "Ca", 18, "ink", "middle")
+    c.words("Cold Starts", ["What if every server was a room at an inn? When a rush starts, 15.5% of guests",
+                            "wait in the snow. Keep 45 rooms warm and 1.2% do, for 3.6x the bill."], "plain python & a report", 26)
+    return c
+
+
+def lesion(t):
+    c = Pin(546, 290, t, "Lesion Service: a photo of a mole in a snow globe, and the model's real answer: ordinary mole 75%, actinic keratosis 24%, "
+                         "five others share 1%. A research demo, not a medical device.", "lilac", 154)
+    a, b = t["skies"]["ice"]
+    c.add(f'<linearGradient id="ball" x2="0" y2="1"><stop stop-color="{a}"/><stop offset="1" stop-color="{b}"/></linearGradient>'
+          f'<path d="M84 124h72l9 20q1 5 -5 5H80q-6 0 -5 -5Z" fill="{t["wood"]}"/><rect x="82" y="120" width="76" height="8" rx="4" fill="{t["gold"]}"/>'
+          f'<circle cx="120" cy="72" r="54" fill="url(#ball)"/><path d="M73 98Q96 86 120 97T167 98A54 54 0 0 1 73 98Z" fill="{t["pale"]}"/>'
+          + pine(86, 102, 36, t["pines"][1], t["pale"]) + pine(155, 103, 30, t["pines"][1], t["pale"])
+          + '<g transform="translate(121 70) rotate(-7)"><rect x="-25" y="-31" width="50" height="60" rx="4" fill="#fff"/>'  # a polaroid of the mole
+            '<rect x="-20" y="-26" width="40" height="40" rx="2" fill="#f1cdb9"/>'
+            '<path d="M-8 -12q3 -6 9 -4q3 -4 8 -1q6 2 4 7q4 4 -1 8q-3 5 -9 2q-6 4 -10 -1q-5 -5 -1 -11Z" fill="#7d5040"/>'
+            '<path d="M1 -9q4 -2 6 2M-4 -3q1 4 5 4" stroke="#5d382e" stroke-width="2.4" stroke-linecap="round" fill="none"/>'
+            '<path d="M-14 7h.1M14 -20h.1M-15 -19h.1" stroke="#c99a84" stroke-width="2" stroke-linecap="round"/></g>')
+    rnd = random.Random(3)
+    c.css.append(".globe{animation:globe 7s linear infinite}@keyframes globe{to{transform:translateY(108px)}}")
+    dots = [(rnd.uniform(72, 168), rnd.uniform(18, 126), rnd.uniform(1.2, 2.4)) for _ in range(18)]
+    c.add('<clipPath id="inside"><circle cx="120" cy="72" r="53"/></clipPath><g clip-path="url(#inside)"><g class="globe" fill="#fff">'
+          + "".join(f'<circle cx="{x:.0f}" cy="{y - k:.0f}" r="{r:.1f}"/>' for x, y, r in dots for k in (0, 108)) + "</g></g>"
+          + f'<circle cx="120" cy="72" r="54" fill="none" stroke="{t["pale"]}" stroke-width="4"/>'
+            '<path d="M80 52q8 -18 24 -24" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".75"/>')
+    c.css.append(".grow{transform-box:fill-box;transform-origin:left center;animation:grow 1.5s cubic-bezier(.3,.8,.2,1) both}@keyframes grow{from{transform:scaleX(0)}}")
+    for i, (name, v, col) in enumerate([("ordinary mole", 75, "blue"), ("actinic keratosis", 24, "purple"), ("five others", 1, "gold")]):
+        y = 34 + i * 38
+        c.text(226, y, name, "Nu7", 12.5, "ink")
+        c.add(f'<rect x="226" y="{y + 7}" width="230" height="11" rx="5.5" fill="{t["track"]}" opacity=".6"/>'
+              f'<rect x="226" y="{y + 7}" width="{max(230 * v / 100, 2.3):.1f}" height="11" rx="{5.5 if v > 5 else 1.1}" fill="{t[col]}" class="grow" style="{delay(.3 + i * .25)}"/>')
+        c.text(470, y + 17, f"{v}%", "Nu7", 14, "ink")
+    c.words("Lesion Service", ["The Leaky Split's model, out of the notebook: send a photo, get seven calibrated",
+                               "probabilities in 17 ms, with no GPU. A research demo, not a medical device."], "fastapi, onnx & docker", 26)
+    return c
+
+
+def bird(x, y, col, t, flip=1, d=0.0):
+    return (f'<g transform="translate({x} {y}) scale({flip} 1)"><g class="bob" style="{delay(-d)}"><path d="M-14 4L-30 12L-15 13Z" fill="{t[col]}"/>'
+            f'<ellipse rx="17" ry="15" fill="{t[col]}"/><path d="M-10 0q8 -5 12 3t-12 7q-6 -4 0 -10Z" fill="{t["ink"]}" opacity=".18"/>'
+            f'<path d="M15 -5l9 4l-9 3Z" fill="{t["gold"]}"/><circle cx="8" cy="-5" r="2" fill="{t["card"]}"/></g></g>')
+
+
+def tweets(t):
+    c = Pin(270, 290, t, "Tweet Moods: two birds on a branch. Transformers beat counting words by 11 points in English and 14 in Egyptian Arabic.", "ice", 154)
+    c.css.append(".bob{animation:bob 2.6s ease-in-out infinite}@keyframes bob{0%,100%{transform:none}50%{transform:translateY(-3px)}}")
+    c.add(f'<path d="M-4 124Q90 110 150 118T274 108" fill="none" stroke="{t["wood"]}" stroke-width="6" stroke-linecap="round"/>'
+          f'<path d="M-4 120.500Q90 106.500 150 114.500T274 104.500" fill="none" stroke="{t["pale"]}" stroke-width="2.6" stroke-linecap="round"/>'.replace(".500", ".5"))
+    for x, y, col, f, d, n, lab in [(74, 99, "blue", 1, 0, "+11", "english"), (194, 97, "purple", -1, 1.1, "+14", "egyptian arabic")]:
+        c.add(bird(x, y, col, t, f, d))
+        c.add(f'<rect x="{x - 29}" y="26" width="58" height="35" rx="15" fill="{t["card"]}"/><path d="M{x + 2 * f} 58l{9 * f} 13l{5 * f} -14Z" fill="{t["card"]}"/>')
+        c.text(x, 50, n, "Nu7", 18, "ink", "middle")
+        c.text(x, 20, lab, "Ca", 16, "ink", "middle")
+    c.words("Tweet Moods", ["Reading feelings in two", "languages. Points gained over", "just counting words."], "")
+    c.parts.pop()
+    return c
+
+
+def snowman(x, base, scarf, t, flip=1):
+    sh = t["lilac"]
+    return (f'<g transform="translate({x} {base}) scale({flip} 1)"><circle cy="-20" r="23" fill="{t["pale"]}" stroke="{sh}"/><circle cy="-52" r="15" fill="{t["pale"]}" stroke="{sh}"/>'
+            f'<path d="M19 -28L37 -42M32 -38l7 2M32 -38l1 -8" stroke="{t["wood"]}" stroke-width="2.4" stroke-linecap="round" fill="none"/>'
+            f'<path d="M-13 -42q13 8 26 0v6q-13 8 -26 0Z" fill="{t[scarf]}"/><path d="M-9 -38l-4 17l7 1l4 -16Z" fill="{t[scarf]}"/>'
+            f'<circle cx="3" cy="-56" r="1.9" fill="#2a2140"/><circle cx="10" cy="-56" r="1.9" fill="#2a2140"/><path d="M7 -52l14 3l-14 2Z" fill="{t["gold"]}"/>'
+            f'<circle cx="3" cy="-24" r="1.9" fill="#2a2140"/><circle cx="3" cy="-15" r="1.9" fill="#2a2140"/>'
+            f'<path d="M-12 -65h24M-8 -65v-13q8 -3 16 0v13" fill="{t["wood"]}" stroke="{t["wood"]}" stroke-width="3" stroke-linejoin="round"/></g>')
+
+
+def debatebot(t):
+    c = Pin(270, 290, t, "DebateBot: two snowmen arguing, one in a gold scarf and one in a purple scarf, taking turns.", "dawn", 154)
+    c.css.append(".say{transform-box:fill-box;transform-origin:center bottom;animation:say 5s ease-in-out infinite}"
+                 "@keyframes say{0%,42%{transform:scale(1);opacity:1}50%,92%{transform:scale(.72);opacity:.45}100%{transform:scale(1);opacity:1}}")
+    for x, f, scarf, word, d in [(66, 1, "gold", "yes!", 0), (204, -1, "purple", "nope.", -2.5)]:
+        c.add(snowman(x, 150, scarf, t, f))
+        bx = x + 24 * f
+        c.add(f'<g class="say" style="{delay(d)}"><rect x="{bx - 31}" y="18" width="62" height="32" rx="15" fill="{t["card"]}"/><path d="M{bx - 8 * f} 47l{-7 * f} 12l{16 * f} -11Z" fill="{t["card"]}"/>')
+        c.text(bx, 41, word, "Ca", 21, "ink", "middle")
+        c.add("</g>")
+    c.words("DebateBot", ["Pick a side and an AI argues", "the other, from set notes. Then", "a judge scores you both."], "")
+    c.parts.pop()
+    return c
+
+
 # ---------------------------------------------------------------- on the bench: cards that slide
 def bench(t, now):
     items = now["items"][:3]
@@ -415,6 +523,7 @@ def main():
     OUT.mkdir(parents=True, exist_ok=True)
     now = json.loads((ROOT / "now.json").read_text(encoding="utf-8"))
     builders = {"hero": hero, "cardiosim": cardiosim, "rag": rag, "roboforge": roboforge, "ham10000": ham,
+                "lesion": lesion, "coldstart": coldstart, "tweets": tweets, "debatebot": debatebot,
                 "bench": lambda t: bench(t, now), "algoviz": algoviz, "sysplay": sysplay, "attendly": attendly}
     for name, build in builders.items():
         for theme, t in THEMES.items():
